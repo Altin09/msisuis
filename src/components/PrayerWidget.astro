@@ -64,12 +64,14 @@ const rows = [
     padding: var(--space-lg);
   }
   .prayer-widget--card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #fff;
     width: 100%;
-    max-width: 340px;
-    backdrop-filter: blur(6px);
+    max-width: 360px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
   }
   .prayer-widget--full {
     background: var(--color-white);
@@ -146,8 +148,8 @@ const rows = [
     font-weight: 600;
   }
   .prayer-widget--full .pw-row.is-next {
-    color: var(--color-accent-dark);
-    background: rgba(245, 200, 66, 0.22);
+    color: var(--color-exec-text);
+    background: rgba(245, 200, 66, 0.2);
   }
   .pw-name {
     display: inline-flex;
@@ -339,7 +341,11 @@ const rows = [
         el.textContent = today[key] ?? '--:--';
       });
 
-      // Highlight next prayer + badge.
+      // Highlight next prayer + badge (clear previous state first).
+      w.querySelectorAll('.pw-row.is-next').forEach((r) => {
+        r.classList.remove('is-next');
+        r.querySelector('.pw-next-badge')?.remove();
+      });
       if (nextKey) {
         const row = w.querySelector<HTMLElement>(`[data-prayer-row="${nextKey}"]`);
         if (row) {

@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Siden ble ikke funnet",
+    "sub": "Denne siden eksisterer ikke — men fellesskapet ditt gjør det.",
+    "back": "Tilbake til forsiden",
+    "prayer_link": "Gå til bønnetider"
+  },
   "meta": {
     "home_title": "MSiS — Muslimsk Studentsamfunn i Stavanger",
     "home_desc": "Et inkluderende, studentdrevet fellesskap for muslimske studenter ved Universitetet i Stavanger. Stiftet 2014.",
@@ -135,9 +141,18 @@
     "constitution_governance_title": "Styring",
     "constitution_governance": "Demokratisk ledet av et valgt styre og en årlig generalforsamling.",
     "collab_heading": "En samarbeidende tilnærming",
-    "collab_text": "Vi samarbeider tett med UiS, SiS og StOr for å sikre at muslimske studenters stemmer blir hørt i beslutninger som angår campuslivet.",
-    "board_label": "Styret 2024–2025",
-    "board_heading": "Møt menneskene bak MSiS"
+    "collab_text": "Vi samarbeider tett med UiS, SiS, StOr og MFR for å sikre at muslimske studenters stemmer blir hørt i beslutninger som angår campuslivet.",
+    "board_label": "Styret 2026–2027",
+    "board_heading": "Møt menneskene bak MSiS",
+    "board_roles": {
+      "president": "Leder",
+      "vice_president": "Nestleder",
+      "treasurer": "Kasserer & Nettansvarlig",
+      "pr": "PR-ansvarlig",
+      "activity_planner": "Arrangementsansvarlig",
+      "board_member": "Styremedlem",
+      "deputy_board_member": "Varamedlem"
+    }
   },
   "contact": {
     "label": "Kontakt MSiS",
@@ -192,12 +207,6 @@
     "connect": "Følg oss",
     "links": "Snarveier",
     "improve_translation": "Hjelp oss å forbedre denne oversettelsen"
-  },
-  "404": {
-    "heading": "Siden ble ikke funnet",
-    "sub": "Denne siden eksisterer ikke — men fellesskapet ditt gjør det.",
-    "back": "Tilbake til forsiden",
-    "prayer_link": "Gå til bønnetider"
   },
   "language_banner": {
     "text": "Tilgjengelig på 11 språk — velg ditt",

@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Faqja nuk u gjet",
+    "sub": "Kjo faqe nuk ekziston — por bashkësia jote ekziston.",
+    "back": "Kthehu në kryefaqe",
+    "prayer_link": "Shko te kohët e namazit"
+  },
   "meta": {
     "home_title": "MSiS — Shoqata e Studentëve Myslimanë në Stavanger",
     "home_desc": "Një komunitet gjithëpërfshirës i udhëhequr nga studentët për studentët myslimanë të Universitetit të Stavanger. Themeluar në 2014.",
@@ -136,8 +142,17 @@
     "constitution_governance": "Drejtohet demokratikisht nga një bord i zgjedhur dhe një mbledhje e përgjithshme vjetore.",
     "collab_heading": "Një qasje bashkëpunuese",
     "collab_text": "Punojmë ngushtë me universitetin, SiS dhe StOr për të siguruar që zërat e studentëve myslimanë të dëgjohen në vendimet që formësojnë jetën e kampusit.",
-    "board_label": "Bordi 2024–2025",
-    "board_heading": "Njihu me njerëzit pas MSiS"
+    "board_label": "Bordi 2026–2027",
+    "board_heading": "Njihu me njerëzit pas MSiS",
+    "board_roles": {
+      "president": "Kryetar",
+      "vice_president": "Nënkryetar",
+      "treasurer": "Arkëtar & Zhvillues Uebi",
+      "pr": "Marrëdhënie me Publikun",
+      "activity_planner": "Koordinator i Aktiviteteve",
+      "board_member": "Anëtar i Bordit",
+      "deputy_board_member": "Zëvendësanëtar i Bordit"
+    }
   },
   "contact": {
     "label": "Kontakto MSiS",
@@ -192,12 +207,6 @@
     "connect": "Na ndiq",
     "links": "Lidhje të shpejta",
     "improve_translation": "Na ndihmo të përmirësojmë këtë përkthim"
-  },
-  "404": {
-    "heading": "Faqja nuk u gjet",
-    "sub": "Kjo faqe nuk ekziston — por bashkësia jote ekziston.",
-    "back": "Kthehu në kryefaqe",
-    "prayer_link": "Shko te kohët e namazit"
   },
   "language_banner": {
     "text": "E disponueshme në 11 gjuhë — zgjedh tënden",

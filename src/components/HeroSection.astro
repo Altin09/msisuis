@@ -11,7 +11,8 @@ const { lang, t } = Astro.props;
 ---
 
 <section class="hero" aria-label={t.hero.h1}>
-  <GeometricPattern opacity={0.07} color="#ffffff" />
+  <div class="hero-glow" aria-hidden="true"></div>
+  <GeometricPattern opacity={0.075} color="#ffffff" />
   <div class="container hero-inner">
     <div class="hero-content fade-in">
       <span class="hero-tag">{t.hero.tag}</span>
@@ -41,7 +42,7 @@ const { lang, t } = Astro.props;
       </dl>
     </div>
 
-    <div class="hero-aside fade-in">
+    <div class="hero-aside fade-in" style="--reveal-delay:120ms">
       <PrayerWidget t={t} />
     </div>
   </div>
@@ -51,45 +52,64 @@ const { lang, t } = Astro.props;
   .hero {
     position: relative;
     overflow: hidden;
-    background: var(--hero-bg);
+    background:
+      radial-gradient(ellipse 70% 65% at 85% 20%, rgba(245, 200, 66, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 80% at 10% 90%, rgba(15, 110, 86, 0.55), transparent 65%),
+      linear-gradient(155deg, #0b3323 0%, #0d3d2a 52%, #0a2c1e 100%);
     color: #fff;
-    padding-block: var(--space-2xl);
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 40%, rgba(0, 0, 0, 0.14) 100%);
   }
   .hero-inner {
     position: relative;
     z-index: 1;
     display: grid;
-    gap: var(--space-2xl);
+    gap: var(--space-xl);
     align-items: center;
   }
   @media (min-width: 900px) {
     .hero-inner {
       grid-template-columns: 1fr auto;
+      gap: var(--space-2xl);
     }
   }
   .hero-content {
-    max-width: 480px;
+    max-width: 540px;
   }
   .hero-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    padding: 0.35rem 0.9rem;
+    letter-spacing: 0.03em;
+    padding: 0.38rem 0.95rem;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(245, 200, 66, 0.3);
+    color: #f4e6ba;
     margin-bottom: var(--space-md);
+    backdrop-filter: blur(6px);
   }
   .hero-h1 {
-    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5vw, 3.35rem);
     line-height: 1.1;
+    letter-spacing: -0.02em;
     margin-bottom: var(--space-md);
+    text-wrap: balance;
   }
   .hero-sub {
-    font-size: 1.1rem;
-    color: #cfe3da;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #d3e6dd;
     margin-bottom: var(--space-lg);
+    max-width: 46ch;
   }
   .hero-cta {
     display: flex;
@@ -99,34 +119,42 @@ const { lang, t } = Astro.props;
   }
   .hero-stats {
     display: flex;
-    gap: var(--space-lg);
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
   .hero-stats div {
     padding-inline-end: var(--space-lg);
-    border-inline-end: 1px solid rgba(255, 255, 255, 0.18);
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.16);
   }
   .hero-stats div:last-child {
     border-inline-end: 0;
     padding-inline-end: 0;
   }
   .hero-stats dt {
-    font-size: 0.78rem;
-    color: #9ab8ae;
+    font-size: 0.74rem;
+    color: #9dc0b3;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
   .hero-stats dd {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
     margin-top: 2px;
   }
   .hero-aside {
     display: flex;
     justify-content: center;
+    width: 100%;
   }
   @media (max-width: 899px) {
     .hero-aside {
-      display: none;
+      justify-content: flex-start;
+    }
+    .hero-stats div {
+      border-inline-end: 0;
+      padding-inline-end: 0;
     }
   }
 </style>

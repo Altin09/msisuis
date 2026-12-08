@@ -1,12 +1,12 @@
 ---
-import { locales, localeNames, localeFlags } from '../i18n/config';
+import { locales, localeNames } from '../i18n/config';
+import Flag from './Flag.astro';
 
 interface Props {
   lang: string;
   compact?: boolean;
 }
 const { lang, compact = false } = Astro.props;
-const currentFlag = localeFlags[lang as keyof typeof localeFlags] ?? '🌐';
 
 // Current path stripped of its locale prefix, e.g. "/en/about" -> "about".
 const segments = Astro.url.pathname.split('/').filter(Boolean);
@@ -14,13 +14,18 @@ const rest = segments.slice(1).join('/');
 const subPath = rest ? `/${rest}` : '';
 ---
 
-<details class={`lang-switch ${compact ? 'lang-switch--compact' : ''}`}>
+<details class={`lang-switch ${compact ? 'lang-switch--compact' : ''}`} data-lang-switch>
   <summary aria-label="Language">
-    <span class="flag" aria-hidden="true">{currentFlag}</span>
+    <Flag code={lang} />
     <span class="lang-current">{lang.toUpperCase()}</span>
     <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" class="chev">
-      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round"></path>
+      <path
+        d="M6 9l6 6 6-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
     </svg>
   </summary>
   <ul class="lang-menu">
@@ -33,7 +38,7 @@ const subPath = rest ? `/${rest}` : '';
             aria-current={code === lang ? 'true' : undefined}
             class={code === lang ? 'is-active' : ''}
           >
-            <span class="flag" aria-hidden="true">{localeFlags[code]}</span>
+            <Flag code={code} />
             <span class="code">{code.toUpperCase()}</span>
             <span class="name">{localeNames[code]}</span>
           </a>
@@ -52,20 +57,21 @@ const subPath = rest ? `/${rest}` : '';
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 0.4rem 0.7rem;
+    gap: 5px;
+    padding: 0.42rem 0.75rem;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-pill);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     user-select: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  summary:hover {
+    border-color: var(--color-primary-mid);
+    background: var(--color-primary-light);
   }
   summary::-webkit-details-marker {
     display: none;
-  }
-  .flag {
-    font-size: 1.05em;
-    line-height: 1;
   }
   .chev {
     transition: transform 0.2s ease;
@@ -76,15 +82,15 @@ const subPath = rest ? `/${rest}` : '';
   .lang-menu {
     position: absolute;
     inset-inline-end: 0;
-    top: calc(100% + 6px);
+    top: calc(100% + 8px);
     background: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
     padding: var(--space-xs);
-    min-width: 200px;
+    min-width: 210px;
     z-index: 150;
-    max-height: 60vh;
+    max-height: 62vh;
     overflow-y: auto;
   }
   .lang-menu a {
@@ -94,12 +100,14 @@ const subPath = rest ? `/${rest}` : '';
     padding: 0.5rem 0.7rem;
     border-radius: var(--radius-sm);
     font-size: 0.9rem;
+    transition: background 0.15s ease;
   }
   .lang-menu a:hover {
     background: var(--color-primary-light);
   }
   .lang-menu a.is-active {
     color: var(--color-primary-mid);
+    background: var(--color-primary-light);
     font-weight: 600;
   }
   .lang-menu .code {
@@ -109,3 +117,33 @@ const subPath = rest ? `/${rest}` : '';
     min-width: 2.4em;
   }
 </style>
+
+<script>
+  function setupLangSwitchers() {
+    const switchers = document.querySelectorAll<HTMLDetailsElement>('[data-lang-switch]');
+    if (!switchers.length) return;
+
+    const closeAll = () => switchers.forEach((d) => (d.open = false));
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as Node;
+      switchers.forEach((d) => {
+        if (d.open && !d.contains(target)) d.open = false;
+      });
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeAll();
+    };
+
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('click', onDocClick);
+        document.removeEventListener('keydown', onKey);
+      },
+      { once: true }
+    );
+  }
+  document.addEventListener('astro:page-load', setupLangSwitchers);
+</script>

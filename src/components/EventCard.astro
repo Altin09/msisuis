@@ -66,6 +66,15 @@ const catLabel = t.events.tags[event.category] ?? event.category;
     border-radius: var(--radius-lg);
     padding: var(--space-md);
     box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease,
+      border-color 0.22s ease;
+  }
+  .event-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-strong);
   }
   .event-date {
     flex: 0 0 auto;
@@ -108,8 +117,12 @@ const catLabel = t.events.tags[event.category] ?? event.category;
     color: var(--color-primary-mid);
     margin-bottom: var(--space-xs);
   }
-  .tag-social { color: #8a5a00; background: rgba(181, 134, 42, 0.14); }
-  .tag-educational { color: #1f567a; background: rgba(42, 111, 151, 0.14); }
+  .tag-social { color: #9a6500; background: rgba(181, 134, 42, 0.16); }
+  .tag-educational { color: #20638c; background: rgba(42, 111, 151, 0.16); }
+  @media (prefers-color-scheme: dark) {
+    .tag-social { color: #f5c842; background: rgba(245, 200, 66, 0.16); }
+    .tag-educational { color: #7cc4ec; background: rgba(124, 196, 236, 0.16); }
+  }
   .event-title {
     font-size: 1.1rem;
     margin-bottom: 4px;

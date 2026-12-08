@@ -4,6 +4,7 @@ import BoardCard from '../../components/BoardCard.astro';
 import PillarsSection from '../../components/PillarsSection.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { locales, getTranslations, localizePath } from '../../i18n/config';
+import { boardMembers } from '../../data/board';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -12,14 +13,14 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const t = getTranslations(lang!);
 
-const board = [
-  { initials: 'SH', name: 'Samir Hussain', role: 'Leder (President)', quote: 'Faith and student life walk hand in hand.' },
-  { initials: 'SM', name: 'Salavat Melhi', role: 'Nestleder (Vice President)', quote: 'MSiS is the bridge between campus and ummah.' },
-  { initials: 'AK', name: 'Altin Krasniqi', role: 'Kasserer & Nettansvarlig (Treasurer & Web Developer)', quote: 'I built the site you’re on right now.', accent: '#f5c842' },
-  { initials: 'MA', name: 'Massil Ait-Saadi', role: 'Kasserer (Co-Treasurer)', quote: 'Transparency in our finances reflects our integrity.' },
-  { initials: 'TP', name: 'Tasya Amalia Putri', role: 'PR-ansvarlig (Public Relations)', quote: 'Our stories deserve to be heard.' },
-  { initials: 'AQ', name: 'Anoosha Qureshi', role: 'Arrangementsleder (Activity Planner)', quote: 'Every gathering is a chance to build something lasting.' },
-];
+const board = boardMembers.map((m) => ({
+  initials: m.initials,
+  name: m.name,
+  role: t.about.board_roles?.[m.roleKey] ?? m.roleKey,
+  study: lang === 'no' ? m.study_no : m.study_en,
+  tier: m.tier,
+  accent: m.accent,
+}));
 
 const constitution = [
   { title: t.about.constitution_mission_title, text: t.about.constitution_mission },
@@ -29,8 +30,10 @@ const constitution = [
 ---
 
 <BaseLayout title={t.meta.about_title} description={t.meta.about_desc} lang={lang!}>
-  <div class="container"><Breadcrumb lang={lang!} t={t} label={t.nav.about} /></div>
   <section class="section about-hero">
+    <div class="container">
+      <Breadcrumb lang={lang!} t={t} label={t.nav.about} />
+    </div>
     <div class="container split">
       <div class="fade-in">
         <span class="eyebrow">{t.about.story_label}</span>
@@ -67,29 +70,41 @@ const constitution = [
       <h2 class="section-heading fade-in">{t.about.constitution_heading}</h2>
       <div class="grid grid-3">
         {
-          constitution.map((c) => (
-            <article class="card fade-in">
+          constitution.map((c, i) => (
+            <article class="card fade-in" style={`--reveal-delay:${i * 70}ms`}>
               <h3 class="con-title">{c.title}</h3>
-              <p>{c.text}</p>
+              <p class="con-text">{c.text}</p>
             </article>
           ))
         }
       </div>
       <article class="card collab fade-in">
         <h3 class="con-title">{t.about.collab_heading}</h3>
-        <p>{t.about.collab_text}</p>
+        <p class="con-text">{t.about.collab_text}</p>
       </article>
     </div>
   </section>
 
-  <section class="section board" aria-label={t.about.board_heading}>
+  <section class="section board" id="board" aria-label={t.about.board_heading}>
     <div class="container">
       <div class="fade-in board-head">
         <span class="eyebrow">{t.about.board_label}</span>
         <h2 class="section-heading">{t.about.board_heading}</h2>
       </div>
-      <div class="grid grid-2 board-grid">
-        {board.map((m) => <BoardCard initials={m.initials} name={m.name} role={m.role} quote={m.quote} accentColor={m.accent} />)}
+      <div class="grid board-grid">
+        {
+          board.map((m, i) => (
+            <BoardCard
+              initials={m.initials}
+              name={m.name}
+              role={m.role}
+              study={m.study}
+              tier={m.tier}
+              accentColor={m.accent}
+              index={i}
+            />
+          ))
+        }
       </div>
     </div>
   </section>
@@ -103,7 +118,7 @@ const constitution = [
   }
   @media (min-width: 880px) {
     .split {
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
     }
   }
   .about-cta {
@@ -111,6 +126,18 @@ const constitution = [
     gap: var(--space-md);
     margin-top: var(--space-lg);
     flex-wrap: wrap;
+  }
+  .glance {
+    position: relative;
+    overflow: hidden;
+  }
+  .glance::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary-mid), var(--color-accent));
   }
   .glance-heading {
     font-size: 1.25rem;
@@ -124,7 +151,7 @@ const constitution = [
     display: flex;
     justify-content: space-between;
     gap: var(--space-md);
-    padding: 0.6rem 0;
+    padding: 0.65rem 0;
     border-top: 1px solid var(--color-border);
   }
   .glance-list dt {
@@ -137,36 +164,48 @@ const constitution = [
   }
   .purpose {
     background: var(--color-surface);
+    border-block: 1px solid var(--color-border);
   }
   .narrow {
-    max-width: 70ch;
+    max-width: 72ch;
   }
   .purpose-text {
-    font-size: 1.2rem;
-    line-height: 1.6;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+    line-height: 1.55;
+    color: var(--color-text);
   }
   .con-title {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     color: var(--color-primary-mid);
     margin-bottom: var(--space-sm);
   }
+  .con-text {
+    color: var(--color-text-muted);
+  }
   .collab {
     margin-top: var(--space-lg);
+  }
+  .board {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
   }
   .board-head {
     margin-bottom: var(--space-xl);
   }
   .board-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-md);
   }
-  @media (min-width: 640px) {
+  @media (min-width: 600px) {
     .board-grid {
       grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
     }
   }
-  @media (min-width: 980px) {
+  @media (min-width: 1040px) {
     .board-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

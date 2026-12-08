@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Bogga lama helin",
+    "sub": "Boggani ma jiro — laakiin bulshadaadu way jirtaa.",
+    "back": "Ku noqo bogga hore",
+    "prayer_link": "Aad waqtiyada salaadda"
+  },
   "meta": {
     "home_title": "MSiS — Ururka Ardayda Muslimka ah ee Stavanger",
     "home_desc": "Bulsho loo dhan yahay oo ardaydu hoggaamiyaan oo loogu talagalay ardayda Muslimka ah ee Jaamacadda Stavanger. Waxaa la aasaasay 2014.",
@@ -136,8 +142,17 @@
     "constitution_governance": "Si dimuqraadi ah waxaa hoggaamiya guddi la doortay iyo shir guud oo sannadle ah.",
     "collab_heading": "Hab iskaashi",
     "collab_text": "Waxaan si dhow ula shaqaynaa jaamacadda, SiS iyo StOr si loo hubiyo in codka ardayda Muslimka ah laga maqlo go'aannada qaabeeya nolosha jaamacadda.",
-    "board_label": "Guddiga 2024–2025",
-    "board_heading": "La kulan dadka MSiS gadaasheeda jooga"
+    "board_label": "Guddiga 2026–2027",
+    "board_heading": "La kulan dadka MSiS gadaasheeda jooga",
+    "board_roles": {
+      "president": "Guddoomiye",
+      "vice_president": "Guddoomiye ku-xigeen",
+      "treasurer": "Khasnaji & Horumariye Web",
+      "pr": "Xiriirka Dadweynaha",
+      "activity_planner": "Qorsheeyaha Hawlaha",
+      "board_member": "Xubin Guddi",
+      "deputy_board_member": "Xubin Guddi Ku-xigeen"
+    }
   },
   "contact": {
     "label": "La xiriir MSiS",
@@ -192,12 +207,6 @@
     "connect": "Na soo raac",
     "links": "Xiriiro degdeg ah",
     "improve_translation": "Naga caawi inaan tarjumaaddan hagaajinno"
-  },
-  "404": {
-    "heading": "Bogga lama helin",
-    "sub": "Boggani ma jiro — laakiin bulshadaadu way jirtaa.",
-    "back": "Ku noqo bogga hore",
-    "prayer_link": "Aad waqtiyada salaadda"
   },
   "language_banner": {
     "text": "Lagu heli karo 11 luqadood — dooro taada",

@@ -4,6 +4,7 @@ import HeroSection from '../../components/HeroSection.astro';
 import CalligraphySection from '../../components/CalligraphySection.astro';
 import PillarsSection from '../../components/PillarsSection.astro';
 import EventCard from '../../components/EventCard.astro';
+import GeometricPattern from '../../components/GeometricPattern.astro';
 import { locales, getTranslations, localizePath } from '../../i18n/config';
 import events from '../../data/events.json';
 
@@ -59,9 +60,15 @@ const isPast = future.length === 0;
   </section>
 
   <section class="cta-band fade-in" aria-label={t.cta_band.heading}>
+    <GeometricPattern opacity={0.06} color="#ffffff" />
     <div class="container cta-inner">
-      <h2>{t.cta_band.heading}</h2>
-      <a class="btn btn-primary" href={localizePath(lang!, 'membership')}>{t.cta_band.button}</a>
+      <div>
+        <h2>{t.cta_band.heading}</h2>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href={localizePath(lang!, 'membership')}>{t.cta_band.button}</a>
+        <a class="btn btn-ghost-light" href={localizePath(lang!, 'about') + '#board'}>{t.about.board_label}</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -76,19 +83,31 @@ const isPast = future.length === 0;
     flex-wrap: wrap;
   }
   .cta-band {
-    background: var(--hero-bg);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 65% 85% at 90% 50%, rgba(245, 200, 66, 0.14), transparent 65%),
+      linear-gradient(135deg, #0b3323 0%, #0d3d2a 60%, #114934 100%);
     color: #fff;
   }
   .cta-inner {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-lg);
     flex-wrap: wrap;
-    padding-block: var(--space-2xl);
+    padding-block: clamp(2.75rem, 6vw, 4.25rem);
   }
   .cta-inner h2 {
-    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
     max-width: 24ch;
+    text-wrap: balance;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
   }
 </style>

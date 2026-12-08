@@ -30,7 +30,6 @@ const mailImprove =
       </a>
       <p>{t.footer.tagline}</p>
       <p class="copyright">© {year} MSiS · Muslimsk Studentsamfunn i Stavanger</p>
-      <p class="org-no">Org. no. 913 303 865</p>
     </div>
 
     <div>
@@ -53,7 +52,7 @@ const mailImprove =
 
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <span class="org-bottom">Org. no. 913 303 865</span>
+      <span class="org-bottom">Org. nr. 913 303 865 · Universitetet i Stavanger</span>
       <a class="improve" href={mailImprove}>{t.footer.improve_translation}</a>
     </div>
   </div>
@@ -63,7 +62,7 @@ const mailImprove =
   .site-footer {
     background: var(--footer-bg);
     color: #cfe3da;
-    margin-top: var(--space-2xl);
+    border-top: 2px solid rgba(245, 200, 66, 0.25);
   }
   .footer-grid {
     display: grid;
@@ -78,39 +77,47 @@ const mailImprove =
   }
   .footer-brand .brand {
     color: #fff;
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
     margin-bottom: var(--space-md);
   }
-  .footer-brand img { border-radius: 8px; }
+  .footer-brand img {
+    border-radius: 8px;
+  }
   .footer-brand p {
     color: #9ab8ae;
     max-width: 40ch;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
   .copyright {
     margin-top: var(--space-md);
     font-size: 0.82rem;
-    color: #6a8f82;
-  }
-  .org-no {
-    font-size: 0.78rem;
-    color: #4a6f62;
-    margin-top: 4px;
+    color: #74988a;
   }
   .footer-h {
+    font-family: var(--font-sans);
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 700;
     margin-bottom: var(--space-md);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
   }
-  .site-footer ul li { margin-bottom: 0.5rem; }
-  .site-footer a { color: #cfe3da; font-size: 0.92rem; }
-  .site-footer a:hover { color: var(--color-accent); }
+  .site-footer ul li {
+    margin-bottom: 0.55rem;
+  }
+  .site-footer a {
+    color: #cfe3da;
+    font-size: 0.92rem;
+    transition: color 0.15s ease;
+  }
+  .site-footer a:hover {
+    color: var(--color-accent);
+  }
   .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
@@ -124,11 +131,12 @@ const mailImprove =
   }
   .org-bottom {
     font-size: 0.82rem;
-    color: #4a6f62;
+    color: #74988a;
   }
   .improve {
     font-size: 0.85rem;
     color: var(--color-accent);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Page not found",
+    "sub": "This page doesn't exist — but your community does.",
+    "back": "Back to home",
+    "prayer_link": "Go to prayer times"
+  },
   "meta": {
     "home_title": "MSiS — Muslim Student Society in Stavanger",
     "home_desc": "An inclusive, student-led community for Muslim students at the University of Stavanger. Founded 2014.",
@@ -135,9 +141,18 @@
     "constitution_governance_title": "Governance",
     "constitution_governance": "Democratically led by an elected board and an annual general assembly.",
     "collab_heading": "A collaborative approach",
-    "collab_text": "We work closely with UiS, SiS and StOr to ensure Muslim students' voices are heard in decisions that shape campus life.",
-    "board_label": "The board 2024–2025",
-    "board_heading": "Meet the people behind MSiS"
+    "collab_text": "We work closely with UiS, SiS, StOr and MFR to ensure Muslim students' voices are heard in decisions that shape campus life.",
+    "board_label": "The board 2026–2027",
+    "board_heading": "Meet the people behind MSiS",
+    "board_roles": {
+      "president": "President",
+      "vice_president": "Vice President",
+      "treasurer": "Treasurer & Web Developer",
+      "pr": "Public Relations",
+      "activity_planner": "Activity Planner",
+      "board_member": "Board Member",
+      "deputy_board_member": "Deputy Board Member"
+    }
   },
   "contact": {
     "label": "Contact MSiS",
@@ -192,12 +207,6 @@
     "connect": "Follow us",
     "links": "Quick links",
     "improve_translation": "Help us improve this translation"
-  },
-  "404": {
-    "heading": "Page not found",
-    "sub": "This page doesn't exist — but your community does.",
-    "back": "Back to home",
-    "prayer_link": "Go to prayer times"
   },
   "language_banner": {
     "text": "Available in 11 languages — choose yours",

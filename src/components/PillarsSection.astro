@@ -20,8 +20,8 @@ const pillars = [
     </div>
     <div class="grid grid-3">
       {
-        pillars.map((p) => (
-          <article class="card pillar-card fade-in">
+        pillars.map((p, i) => (
+          <article class="card pillar-card fade-in" style={`--reveal-delay:${i * 75}ms`}>
             <span class="pillar-icon" aria-hidden="true">
               {p.icon === 'faith' && (
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -57,6 +57,11 @@ const pillars = [
   }
   .pillar-card {
     padding: var(--space-xl);
+  }
+  .pillar-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-strong);
   }
   .pillar-icon {
     display: inline-flex;

@@ -35,33 +35,53 @@ const isActive = (href: string, exact?: boolean) =>
       <span>MSiS</span>
     </a>
 
-    <details class="nav-mobile">
-      <summary aria-label="Menu">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-      </summary>
-      <nav class="nav-links" aria-label="Primary">
-        {
-          links.map((l) => (
-            <a
-              href={l.href}
-              aria-current={isActive(l.href, l.exact) ? 'page' : undefined}
-              class={isActive(l.href, l.exact) ? 'is-active' : ''}
-            >
-              {t.nav[l.key]}
-            </a>
-          ))
-        }
-      </nav>
-    </details>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            aria-current={isActive(l.href, l.exact) ? 'page' : undefined}
+            class={isActive(l.href, l.exact) ? 'is-active' : ''}
+          >
+            {t.nav[l.key]}
+          </a>
+        ))
+      }
+      <a class="btn btn-primary nav-mobile-cta" href={localizePath(lang, 'membership')}>
+        {t.nav.cta}
+      </a>
+    </nav>
 
     <div class="nav-end">
       <LanguageSwitcher lang={lang} />
       <a class="btn btn-primary nav-cta" href={localizePath(lang, 'membership')}>
         {t.nav.cta}
       </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
@@ -71,24 +91,27 @@ const isActive = (href: string, exact?: boolean) =>
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     background: var(--nav-bg);
     border-bottom: 1px solid var(--color-border);
   }
   .nav-bar {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-lg);
-    min-height: 64px;
+    min-height: 68px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     letter-spacing: -0.02em;
+    flex-shrink: 0;
   }
   .brand img {
     border-radius: 8px;
@@ -96,86 +119,160 @@ const isActive = (href: string, exact?: boolean) =>
   .nav-links {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-lg);
+    margin-inline: auto;
   }
-  .nav-links a {
-    font-size: 0.95rem;
+  .nav-links a:not(.btn) {
+    position: relative;
+    font-size: 0.93rem;
     font-weight: 500;
     color: var(--color-text-muted);
-    padding: 0.3rem 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    padding: 0.35rem 0;
+    transition: color 0.2s ease;
+    white-space: nowrap;
   }
-  .nav-links a:hover,
-  .nav-links a.is-active {
+  .nav-links a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary-mid);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-links a:not(.btn):hover,
+  .nav-links a:not(.btn).is-active {
     color: var(--color-primary-mid);
-    border-color: var(--color-primary-mid);
+  }
+  .nav-links a:not(.btn):hover::after,
+  .nav-links a:not(.btn).is-active::after {
+    transform: scaleX(1);
   }
   .nav-end {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    margin-inline-start: auto;
+    gap: var(--space-sm);
+    flex-shrink: 0;
   }
-  /* Desktop: links centred, mobile toggle hidden */
-  .nav-mobile > summary {
+  .nav-cta {
+    padding: 0.58rem 1.2rem;
+    font-size: 0.88rem;
+  }
+  .nav-mobile-cta,
+  .nav-toggle {
     display: none;
   }
-  @media (min-width: 880px) {
-    .nav-mobile {
-      margin-inline: auto;
+
+  /* Mobile drawer */
+  @media (max-width: 960px) {
+    .nav-end {
+      margin-inline-start: auto;
     }
-    .nav-mobile[open] .nav-links,
-    .nav-mobile .nav-links {
-      position: static;
-      flex-direction: row;
-      box-shadow: none;
-      background: transparent;
-      padding: 0;
-      border: 0;
-    }
-  }
-  /* Mobile */
-  @media (max-width: 879px) {
-    .nav-end .nav-cta {
+    .nav-cta {
       display: none;
     }
-    .nav-mobile > summary {
+    .nav-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-strong);
+      background: transparent;
+      color: var(--color-text);
       cursor: pointer;
-      list-style: none;
-      padding: 0.4rem;
-      border-radius: var(--radius-sm);
-      margin-inline-start: auto;
-      order: 3;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .nav-mobile > summary::-webkit-details-marker {
+    .nav-toggle:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary-mid);
+    }
+    .nav-toggle .icon-close {
       display: none;
     }
-    .nav-mobile {
-      position: static;
+    .nav-toggle[aria-expanded='true'] .icon-open {
+      display: none;
+    }
+    .nav-toggle[aria-expanded='true'] .icon-close {
+      display: block;
     }
     .nav-links {
+      display: none;
       position: absolute;
       inset-inline: 0;
-      top: 64px;
+      top: 100%;
+      margin-inline: 0;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 0;
       background: var(--color-white);
       border-bottom: 1px solid var(--color-border);
-      padding: var(--space-sm) var(--space-lg);
-      box-shadow: var(--shadow-md);
+      padding: var(--space-sm) var(--space-lg) var(--space-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 120;
     }
-    .nav-links a {
+    .nav-links.is-open {
+      display: flex;
+    }
+    .nav-links a:not(.btn) {
       width: 100%;
-      padding: 0.7rem 0;
+      padding: 0.85rem 0;
       border-bottom: 1px solid var(--color-border);
+      font-size: 1rem;
     }
-    .nav-end {
-      order: 2;
+    .nav-links a:not(.btn)::after {
+      display: none;
+    }
+    .nav-mobile-cta {
+      display: inline-flex;
+      margin-top: var(--space-md);
+      width: 100%;
     }
   }
 </style>
+
+<script>
+  function setupNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    if (!toggle || !nav) return;
+
+    const close = () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+
+    const onDocClick = (e: MouseEvent) => {
+      if (!nav.classList.contains('is-open')) return;
+      const target = e.target as Node;
+      if (!nav.contains(target) && !toggle.contains(target)) close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('click', onDocClick);
+        document.removeEventListener('keydown', onKey);
+      },
+      { once: true }
+    );
+  }
+  document.addEventListener('astro:page-load', setupNav);
+</script>

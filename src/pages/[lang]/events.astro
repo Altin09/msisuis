@@ -97,7 +97,13 @@ const programmes = [
   .events-list {
     display: grid;
     gap: var(--space-md);
-    max-width: 760px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .events-list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+    }
   }
   .programmes {
     background: var(--color-surface);
@@ -112,6 +118,11 @@ const programmes = [
   }
   .prog-card {
     position: relative;
+  }
+  .prog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-strong);
   }
   .prog-num {
     font-size: 0.8rem;

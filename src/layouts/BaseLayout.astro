@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { isRTL, getTranslations } from '../i18n/config';
+import { locales, isRTL, getTranslations } from '../i18n/config';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import HadithBanner from '../components/HadithBanner.astro';
@@ -22,6 +22,11 @@ const dir = rtl ? 'rtl' : 'ltr';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 const aiNotice = lang === 'ce' || lang === 'zgh';
+
+// Alternate language URLs for SEO hreflang tags.
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const restPath = segments.length > 1 ? `/${segments.slice(1).join('/')}` : '';
+const isLocalized = (locales as readonly string[]).includes(segments[0] ?? '');
 ---
 
 <!doctype html>
@@ -29,12 +34,34 @@ const aiNotice = lang === 'ce' || lang === 'zgh';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0d3d2a" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+
+    {
+      isLocalized && (
+        <>
+          {locales.map((code) => (
+            <link
+              rel="alternate"
+              hreflang={code}
+              href={new URL(`/${code}${restPath}`, Astro.site).href}
+            />
+          ))}
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={new URL(`/no${restPath}`, Astro.site).href}
+          />
+        </>
+      )
+    }
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -56,7 +83,7 @@ const aiNotice = lang === 'ce' || lang === 'zgh';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Noto+Sans+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Noto+Sans+Mono&display=swap"
     />
 
     <ClientRouter />
@@ -119,21 +146,27 @@ const aiNotice = lang === 'ce' || lang === 'zgh';
               }
             });
           },
-          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
         );
         els.forEach((el) => io.observe(el));
       };
 
-      // --- Scroll progress bar ---
+      // --- Scroll progress bar (cleanly cleaned up on swap) ---
+      let activeScrollHandler: (() => void) | null = null;
       const setupProgress = () => {
+        if (activeScrollHandler) {
+          window.removeEventListener('scroll', activeScrollHandler);
+          activeScrollHandler = null;
+        }
         const bar = document.getElementById('scroll-progress');
         if (!bar) return;
         const onScroll = () => {
           const h = document.documentElement;
           const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-          bar.style.width = `${Math.min(scrolled * 100, 100)}%`;
+          bar.style.width = `${Math.min(Math.max(scrolled * 100, 0), 100)}%`;
         };
         onScroll();
+        activeScrollHandler = onScroll;
         window.addEventListener('scroll', onScroll, { passive: true });
       };
 
@@ -153,7 +186,7 @@ const aiNotice = lang === 'ce' || lang === 'zgh';
           const res = await fetch('/data/prayer-times.json');
           const table = await res.json();
           const now = new Date();
-          const pad = (n) => String(n).padStart(2, '0');
+          const pad = (n: number) => String(n).padStart(2, '0');
           const today = table[`${pad(now.getMonth() + 1)}-${pad(now.getDate())}`];
           if (!today) return;
           const names = (toast.dataset.names || '').split('|');
@@ -170,7 +203,7 @@ const aiNotice = lang === 'ce' || lang === 'zgh';
               toast.hidden = false;
             }
           });
-        } catch (e) {
+        } catch {
           /* network failure: silently skip */
         }
       };

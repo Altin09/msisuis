@@ -19,9 +19,9 @@ const first = hadiths[0];
       data-hadiths={JSON.stringify(hadiths)}
     >
       <p class="hadith-line">
-        <span class="hadith-accent">— </span>
+        <span class="hadith-star" aria-hidden="true">✦</span>
         <span class="hadith-text" data-hadith-text>&ldquo;{first.text}&rdquo;</span>
-        <span class="hadith-accent" data-hadith-source> ({first.source})</span>
+        <span class="hadith-accent" data-hadith-source>— {first.source}</span>
       </p>
     </div>
   )
@@ -30,35 +30,36 @@ const first = hadiths[0];
 <style>
   .hadith-banner {
     min-height: 44px;
-    background: #0d3d2a;
-    color: rgba(255, 255, 255, 0.72);
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    font-size: 13px;
-    line-height: 1.4;
+    background: #0a2e20;
+    border-bottom: 1px solid rgba(245, 200, 66, 0.14);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.83rem;
+    line-height: 1.5;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding-inline: var(--space-md);
+    padding: 0.55rem var(--space-lg);
   }
   .hadith-line {
-    white-space: nowrap;
     margin: 0;
+    max-width: 82ch;
+    text-wrap: balance;
+  }
+  .hadith-star {
+    color: var(--color-accent);
+    margin-inline-end: 0.45em;
+    font-size: 0.72em;
+    vertical-align: 0.08em;
   }
   .hadith-accent {
-    color: #f5c842;
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-inline-start: 0.4em;
+    white-space: nowrap;
   }
   .hadith-text {
     color: inherit;
-  }
-  /* Allow wrapping on small screens, with vertical padding. */
-  @media (max-width: 600px) {
-    .hadith-banner {
-      padding-block: 8px;
-    }
-    .hadith-line {
-      white-space: normal;
-    }
   }
 </style>
 
@@ -78,7 +79,7 @@ const first = hadiths[0];
     // Same hadith for the whole visit; new one on the next visit.
     let stored = sessionStorage.getItem('hadithIndex');
     if (stored === null) {
-      const idx = Math.floor(Math.random() * 20);
+      const idx = Math.floor(Math.random() * list.length);
       sessionStorage.setItem('hadithIndex', String(idx));
       stored = String(idx);
     }
@@ -89,7 +90,7 @@ const first = hadiths[0];
     const textEl = banner.querySelector<HTMLElement>('[data-hadith-text]');
     const sourceEl = banner.querySelector<HTMLElement>('[data-hadith-source]');
     if (textEl) textEl.textContent = `“${h.text}”`;
-    if (sourceEl) sourceEl.textContent = ` (${h.source})`;
+    if (sourceEl) sourceEl.textContent = `— ${h.source}`;
   }
 
   document.addEventListener('astro:page-load', initHadithBanner);

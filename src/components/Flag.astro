@@ -1,0 +1,161 @@
+---
+// Reusable inline SVG flags (20×14, rounded rx=2). No external library.
+// Renders as real flag graphics on every platform incl. Windows desktop,
+// where emoji flags fail. Usage: <Flag code="no" />
+interface Props {
+  code: string;
+  class?: string;
+}
+const { code, class: className = '' } = Astro.props;
+
+// Unique clip id per instance so rounded corners don't collide across SVGs.
+const uid = 'fl-' + Math.random().toString(36).slice(2, 9);
+
+// 5-point star path (outer radius 50, pointing up), scaled/translated per use.
+const STAR = 'M0,-50 14.7,-20.2 47.6,-15.5 23.8,7.7 29.4,40.5 0,25 -29.4,40.5 -23.8,7.7 -47.6,-15.5 -14.7,-20.2 Z';
+
+// Chechen ornament: small green triangles along the white stripe edges.
+let ceTop = '';
+let ceBot = '';
+for (let x = -0.5; x < 20; x += 2.2) {
+  ceTop += `M${x} 4.67 l1.1 1.3 l1.1 -1.3 z`;
+  ceBot += `M${x} 9.33 l1.1 -1.3 l1.1 1.3 z`;
+}
+const ceOrnament = ceTop + ceBot;
+---
+
+<svg
+  width="20"
+  height="14"
+  viewBox="0 0 20 14"
+  class={`flag-svg ${className}`}
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <clipPath id={uid}><rect width="20" height="14" rx="2"></rect></clipPath>
+  </defs>
+  <g clip-path={`url(#${uid})`}>
+    {/* Norway */}
+    {code === 'no' && (
+      <>
+        <rect width="20" height="14" fill="#EF2B2D" />
+        <rect x="4.5" width="4" height="14" fill="#fff" />
+        <rect y="5" width="20" height="4" fill="#fff" />
+        <rect x="5.5" width="2" height="14" fill="#003680" />
+        <rect y="6" width="20" height="2" fill="#003680" />
+      </>
+    )}
+
+    {/* United Kingdom (simplified Union Jack) */}
+    {code === 'en' && (
+      <>
+        <rect width="20" height="14" fill="#012169" />
+        <path d="M0,0 20,14 M20,0 0,14" stroke="#fff" stroke-width="3" />
+        <path d="M0,0 20,14 M20,0 0,14" stroke="#C8102E" stroke-width="1.4" />
+        <rect x="8" width="4" height="14" fill="#fff" />
+        <rect y="5" width="20" height="4" fill="#fff" />
+        <rect x="8.6" width="2.8" height="14" fill="#C8102E" />
+        <rect y="5.6" width="20" height="2.8" fill="#C8102E" />
+      </>
+    )}
+
+    {/* Albania */}
+    {code === 'sq' && (
+      <>
+        <rect width="20" height="14" fill="#E41E20" />
+        <g fill="#000">
+          <circle cx="8.2" cy="4.7" r="1.05" />
+          <circle cx="11.8" cy="4.7" r="1.05" />
+          <path d="M10 5 L7.6 7 L10 6.4 L10 10.4 L8 9.2 L10 11.4 L12 9.2 L10 10.4 L10 6.4 L12.4 7 Z" />
+        </g>
+      </>
+    )}
+
+    {/* Saudi Arabia (simplified solid green) */}
+    {code === 'ar' && <rect width="20" height="14" fill="#006C35" />}
+
+    {/* Iran */}
+    {code === 'fa' && (
+      <>
+        <rect width="20" height="14" fill="#fff" />
+        <rect width="20" height="4.67" fill="#239F40" />
+        <rect y="9.33" width="20" height="4.67" fill="#DA0000" />
+      </>
+    )}
+
+    {/* Turkey */}
+    {code === 'tr' && (
+      <>
+        <rect width="20" height="14" fill="#E30A17" />
+        <circle cx="7" cy="7" r="3.1" fill="#fff" />
+        <circle cx="8.1" cy="7" r="2.5" fill="#E30A17" />
+        <path fill="#fff" transform="translate(11 7) scale(0.046)" d={STAR} />
+      </>
+    )}
+
+    {/* Indonesia */}
+    {code === 'id' && (
+      <>
+        <rect width="20" height="14" fill="#fff" />
+        <rect width="20" height="7" fill="#CE1126" />
+      </>
+    )}
+
+    {/* Pakistan */}
+    {code === 'ur' && (
+      <>
+        <rect width="20" height="14" fill="#01411C" />
+        <rect width="5" height="14" fill="#fff" />
+        <circle cx="12" cy="7" r="2.9" fill="#fff" />
+        <circle cx="13.1" cy="6.4" r="2.4" fill="#01411C" />
+        <path fill="#fff" transform="translate(14.6 5.4) scale(0.034) rotate(20)" d={STAR} />
+      </>
+    )}
+
+    {/* Chechnya */}
+    {code === 'ce' && (
+      <>
+        <rect width="20" height="14" fill="#fff" />
+        <rect width="20" height="4.67" fill="#009A44" />
+        <rect y="9.33" width="20" height="4.67" fill="#CE1126" />
+        <path d={ceOrnament} fill="#009A44" />
+      </>
+    )}
+
+    {/* Somalia */}
+    {code === 'so' && (
+      <>
+        <rect width="20" height="14" fill="#4189DD" />
+        <path fill="#fff" transform="translate(10 7) scale(0.082)" d={STAR} />
+      </>
+    )}
+
+    {/* Amazigh / Berber (pan-Amazigh) */}
+    {code === 'zgh' && (
+      <>
+        <rect width="20" height="14" fill="#F7D116" />
+        <rect width="20" height="9.34" fill="#009A44" />
+        <rect width="20" height="4.67" fill="#1A6EBD" />
+        <g stroke="#E70013" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4.6 V9.4 M7 6.4 H13 M10 9.4 L8 11.2 M10 9.4 L12 11.2" />
+        </g>
+        <circle cx="10" cy="3.7" r="0.95" fill="#E70013" />
+      </>
+    )}
+  </g>
+</svg>
+
+<style>
+  .flag-svg {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 14px;
+    vertical-align: middle;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    border-radius: 2px;
+  }
+</style>

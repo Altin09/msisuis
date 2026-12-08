@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Sayfa bulunamadı",
+    "sub": "Bu sayfa yok — ama topluluğun var.",
+    "back": "Ana sayfaya dön",
+    "prayer_link": "Namaz vakitlerine git"
+  },
   "meta": {
     "home_title": "MSiS — Stavanger Müslüman Öğrenci Topluluğu",
     "home_desc": "Stavanger Üniversitesi'ndeki Müslüman öğrenciler için kapsayıcı, öğrenci öncülüğünde bir topluluk. 2014'te kuruldu.",
@@ -136,8 +142,17 @@
     "constitution_governance": "Seçilmiş bir kurul ve yıllık genel kurul tarafından demokratik biçimde yönetilir.",
     "collab_heading": "İş birlikçi bir yaklaşım",
     "collab_text": "Kampüs yaşamını şekillendiren kararlarda Müslüman öğrencilerin sesinin duyulması için üniversite, SiS ve StOr ile yakın çalışırız.",
-    "board_label": "Kurul 2024–2025",
-    "board_heading": "MSiS'in arkasındaki insanlarla tanışın"
+    "board_label": "Kurul 2026–2027",
+    "board_heading": "MSiS'in arkasındaki insanlarla tanışın",
+    "board_roles": {
+      "president": "Başkan",
+      "vice_president": "Başkan Yardımcısı",
+      "treasurer": "Sayman ve Web Geliştirici",
+      "pr": "Halkla İlişkiler",
+      "activity_planner": "Etkinlik Sorumlusu",
+      "board_member": "Yönetim Kurulu Üyesi",
+      "deputy_board_member": "Yedek Yönetim Kurulu Üyesi"
+    }
   },
   "contact": {
     "label": "MSiS ile iletişim",
@@ -192,12 +207,6 @@
     "connect": "Bizi takip edin",
     "links": "Hızlı bağlantılar",
     "improve_translation": "Bu çeviriyi iyileştirmemize yardım edin"
-  },
-  "404": {
-    "heading": "Sayfa bulunamadı",
-    "sub": "Bu sayfa yok — ama topluluğun var.",
-    "back": "Ana sayfaya dön",
-    "prayer_link": "Namaz vakitlerine git"
   },
   "language_banner": {
     "text": "11 dilde mevcut — kendi dilinizi seçin",

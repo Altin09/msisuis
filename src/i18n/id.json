@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Halaman tidak ditemukan",
+    "sub": "Halaman ini tidak ada — tetapi komunitasmu ada.",
+    "back": "Kembali ke beranda",
+    "prayer_link": "Ke waktu salat"
+  },
   "meta": {
     "home_title": "MSiS — Masyarakat Mahasiswa Muslim di Stavanger",
     "home_desc": "Komunitas inklusif yang dipimpin mahasiswa untuk mahasiswa Muslim di Universitas Stavanger. Didirikan 2014.",
@@ -136,8 +142,17 @@
     "constitution_governance": "Dipimpin secara demokratis oleh pengurus terpilih dan rapat umum tahunan.",
     "collab_heading": "Pendekatan kolaboratif",
     "collab_text": "Kami bekerja erat dengan universitas, SiS, dan StOr agar suara mahasiswa Muslim didengar dalam keputusan yang membentuk kehidupan kampus.",
-    "board_label": "Pengurus 2024–2025",
-    "board_heading": "Kenali orang-orang di balik MSiS"
+    "board_label": "Pengurus 2026–2027",
+    "board_heading": "Kenali orang-orang di balik MSiS",
+    "board_roles": {
+      "president": "Ketua",
+      "vice_president": "Wakil Ketua",
+      "treasurer": "Bendahara & Pengembang Web",
+      "pr": "Hubungan Masyarakat",
+      "activity_planner": "Koordinator Kegiatan",
+      "board_member": "Anggota Pengurus",
+      "deputy_board_member": "Wakil Anggota Pengurus"
+    }
   },
   "contact": {
     "label": "Hubungi MSiS",
@@ -192,12 +207,6 @@
     "connect": "Ikuti kami",
     "links": "Tautan cepat",
     "improve_translation": "Bantu kami memperbaiki terjemahan ini"
-  },
-  "404": {
-    "heading": "Halaman tidak ditemukan",
-    "sub": "Halaman ini tidak ada — tetapi komunitasmu ada.",
-    "back": "Kembali ke beranda",
-    "prayer_link": "Ke waktu salat"
   },
   "language_banner": {
     "text": "Tersedia dalam 11 bahasa — pilih bahasamu",

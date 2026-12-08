@@ -1,4 +1,10 @@
 {
+  "404": {
+    "heading": "Asebter ur yettwaf ara",
+    "sub": "Asebter-a ulac-it — maca tametti-k tella.",
+    "back": "Uɣal ɣer ugejdan",
+    "prayer_link": "Ddu ɣer lewqat n teẓallit"
+  },
   "meta": {
     "home_title": "MSiS — Tamsmunt n Inelmaden Imeslmen deg Stavanger",
     "home_desc": "Tamsmunt yeldin i yiwen, yettwasewjeden s inelmaden, i inelmaden imeslmen n Tesdawit n Stavanger. Tettwasbedd deg 2014.",
@@ -136,8 +142,17 @@
     "constitution_governance": "Yettwasefrek s tegrawla s usqamu yettwafernen d ugraw amatu n useggas.",
     "collab_heading": "Tarrayt n ucrak",
     "collab_text": "Nxeddem s lqerb akked tesdawit, SiS d StOr i wakken ad tettwasel taɣect n inelmaden imeslmen deg yiɣtasen i isewjaden tudert n tesdawit.",
-    "board_label": "Asqamu 2024–2025",
-    "board_heading": "Mlil imdanen yellan deffir MSiS"
+    "board_label": "Asqamu 2026–2027",
+    "board_heading": "Mlil imdanen yellan deffir MSiS",
+    "board_roles": {
+      "president": "Aselway",
+      "vice_president": "Anmazul n uselway",
+      "treasurer": "Ameksa n tdrimin & Web",
+      "pr": "Assaɣen igdudanen",
+      "activity_planner": "Anemhal n irmuden",
+      "board_member": "Agmam n usqamu",
+      "deputy_board_member": "Agmam anmazul n usqamu"
+    }
   },
   "contact": {
     "label": "Nermes MSiS",
@@ -192,12 +207,6 @@
     "connect": "Ḍfer-aɣ",
     "links": "Izdayen uzzilen",
     "improve_translation": "Ɛiwen-aɣ ad nseggem tasuqilt-a"
-  },
-  "404": {
-    "heading": "Asebter ur yettwaf ara",
-    "sub": "Asebter-a ulac-it — maca tametti-k tella.",
-    "back": "Uɣal ɣer ugejdan",
-    "prayer_link": "Ddu ɣer lewqat n teẓallit"
   },
   "language_banner": {
     "text": "Yella s 11 n tutlayin — fren tin-ik",
